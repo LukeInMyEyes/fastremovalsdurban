@@ -731,7 +731,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
   }
   // Lead log: a copy of every booking tap goes to Luke's Leads Hub (Supabase frd_leads, insert-only),
   // so the jobs Gavin reports can be checked against the site's own list. Off until LOG.key is set.
-  var LOG={url:'https://iiupsjztdaqqaxobkvhn.supabase.co/rest/v1/frd_leads', key:''}, lastLogged='';
+  var LOG={url:'https://iiupsjztdaqqaxobkvhn.supabase.co/rest/v1/frd_leads', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlpdXBzanp0ZGFxcWF4b2JrdmhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1NTkxMjcsImV4cCI6MjEwNjEzNTEyN30.D6azsuuALYyuQdHN4TMrjwlzNdbMNb9nsl2wG2wikj8'}, lastLogged='';
   function logLead(){
     if(!LOG.key)return;
     var r=lastR||E.estimate(state), t=state.tier?T[state.tier]:null;
