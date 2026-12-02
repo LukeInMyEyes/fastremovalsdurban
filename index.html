@@ -514,7 +514,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
   </div>
 </main>
 <footer><div class="wrap"><span><span data-brand>Fast Removals Durban</span> is a small-move removals service in Durban with a closed truck and a careful crew.</span></div></footer>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany","name":"Fast Removals Durban","description":"Fast Removals Durban is a small-move removals service in Durban with a closed truck and a careful crew.","areaServed":{"@type":"City","name":"Durban"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany","name":"Fast Removals Durban","description":"Fast Removals Durban is a small-move removals service in Durban with a closed truck and a careful crew.","areaServed":{"@type":"City","name":"Durban"},"url":"https://fastremovalsdurban.co.za/","image":"https://fastremovalsdurban.co.za/after.jpg","sameAs":["https://www.facebook.com/profile.php?id=61596952778488"]}</script>
 
 <div class="dock" id="dock" aria-hidden="true">
   <span><strong id="d-main">0 loads</strong><span id="d-sub">0 boxes</span></span>
@@ -744,6 +744,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
       price_lo:r.quote?null:r.priceLo,price_hi:r.quote?null:r.priceHi,quote:!!r.quote,photos:$('f-photos').checked,
       list:list?list.slice(0,2000):null,page:location.href.slice(0,300)};
     var body=JSON.stringify(row);if(body===lastLogged)return;lastLogged=body;
+    if(window.gtag)gtag('event','generate_lead',{currency:'ZAR',value:row.price_lo||0,move_size:row.size||'',quote_only:row.quote});
     try{fetch(LOG.url,{method:'POST',keepalive:true,headers:{apikey:LOG.key,authorization:'Bearer '+LOG.key,'content-type':'application/json',prefer:'return=minimal'},body:body})}catch(_){}
   }
   wa.addEventListener('click',function(e){
@@ -753,6 +754,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
   });
   [fName,fFrom,fTo].forEach(function(f){f.addEventListener('input',updateWA)});
   $('hero-wa').href=$('hdr-wa').href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Howzit '+BRAND+', I’m moving soon.');
+  ['hero-wa','hdr-wa'].forEach(function(id){$(id).addEventListener('click',function(){if(window.gtag)gtag('event','whatsapp_click',{placement:id})})});
 
   // phone dock: the price follows you once you've picked a size
   var dock=$('dock');
