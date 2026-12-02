@@ -244,6 +244,7 @@ details.odd[open] summary::after{content:"\2212"}
 .result p{font-size:15px;color:var(--muted)}
 .result p:empty{display:none}
 .result .warn{color:var(--err)}
+.result .est{font-size:14px;font-style:italic}
 .answers{display:flex;flex-wrap:wrap;gap:8px}
 .ans{border:0;border-radius:99px;padding:8px 12px;min-height:36px;font-size:13px;font-weight:600;background:var(--chip);color:var(--ink);cursor:pointer}
 .ans::after{content:" \270E";color:var(--muted);font-weight:400}
@@ -412,8 +413,9 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
 
         <div class="qs done" data-step="6" hidden>
           <div class="result" id="result" aria-live="polite">
-            <span class="k">Your price</span>
+            <span class="k">Your estimate</span>
             <strong id="qt-price" tabindex="-1">R0</strong>
+            <p class="est">Ballpark, not a blood oath. We lock in a fixed price on WhatsApp once we've seen your stuff (and your stairs).</p>
             <p id="what"></p>
             <p id="need"></p>
             <p class="warn" id="warn"></p>
@@ -575,7 +577,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
     document.querySelectorAll('.qt .qs').forEach(function(el){var on=+el.dataset.step===n;el.hidden=!on;if(on&&!reduce){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}});
     $('back').hidden=n===1;
     var done=n>STEPS;
-    $('step-label').textContent=done?'Your price':'Question '+n+' of '+STEPS;
+    $('step-label').textContent=done?'Your estimate':'Question '+n+' of '+STEPS;
     $('prog').style.width=(done?100:Math.round((n-1)/STEPS*100))+'%';
     if(done){shownPrice=0;$('qt-price').textContent='';renderAnswers()}
     render();
@@ -718,7 +720,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
     }
     state.custom.filter(function(c){return c.n>0}).forEach(function(c){L.push('Odd one: '+(c.n>1?c.n+' x ':'')+c.name+', '+c.l+' x '+c.w+' x '+c.h+' cm'+(c.tooBig?' (longer than the truck)':'')+'.')});
     if(t&&r.boxesHi)L.push('Boxes: about '+r.boxesLo+' to '+r.boxesHi+'.');
-    if(t)L.push(r.quote?'Please quote.':'Your site says '+money(r.priceLo)+' to '+money(r.priceHi)+'.');
+    if(t)L.push(r.quote?'Please quote.':'Your site estimates '+money(r.priceLo)+' to '+money(r.priceHi)+'.');
     if($('f-photos').checked)L.push('I\u2019ll send photos of the rooms next.');
     return L.join('\n');
   }
