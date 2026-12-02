@@ -7,10 +7,10 @@
   // DRAFT rate card in rand, from the business plan. Costed at R400 a day per worker,
   // diesel R34/L, 13 L/100km, R2.50/km wear; insurance still to be quoted.
   var RATES = {
-    singleItem: 950,      // a few pieces, up to SMALL_M3: Donnie + 1
-    room: 1600,           // one load up to ROOM_M3: Donnie + 2
-    studio: 1900,         // a fuller single load: Donnie + 2
-    twoLoads: 3000,       // a 1-bed, two loads in a day: Donnie + 3
+    singleItem: 950,      // a few pieces, up to SMALL_M3
+    room: 1600,           // one load up to ROOM_M3
+    studio: 1900,         // a fuller single load
+    twoLoads: 3000,       // a 1-bed, two loads in a day
     metro: 300,           // across Durban
     stairsPerFloor: 100,  // per floor without a lift, at each end
     packDay: 1400,        // we pack: two packers for the day
@@ -21,10 +21,10 @@
 
   // The size the customer picks sets the price, so adding detail never makes the price jump.
   var TIERS = {
-    few:    { label: 'A few things', sub: 'A couch, a fridge, a bed',  rate: 'singleItem', loads: 1, crew: 'Donnie and one oke' },
-    room:   { label: 'A room',       sub: 'Student room, back to mom', rate: 'room',       loads: 1, crew: 'Donnie and two okes' },
-    studio: { label: 'Studio flat',  sub: 'Bachelor or studio',        rate: 'studio',     loads: 1, crew: 'Donnie and two okes' },
-    one:    { label: '1-bed flat',   sub: 'Two bakkie loads',          rate: 'twoLoads',   loads: 2, crew: 'Donnie and three okes' },
+    few:    { label: 'A few things', sub: 'A couch, a fridge, a bed',  rate: 'singleItem', loads: 1, crew: 'two movers' },
+    room:   { label: 'A room',       sub: 'Student room, back to mom', rate: 'room',       loads: 1, crew: 'three movers' },
+    studio: { label: 'Studio flat',  sub: 'Bachelor or studio',        rate: 'studio',     loads: 1, crew: 'three movers' },
+    one:    { label: '1-bed flat',   sub: 'Two loads',          rate: 'twoLoads',   loads: 2, crew: 'four movers' },
     two:    { label: 'Bigger',       sub: '2-bed and up',              quote: true,        loads: 3, crew: '' }
   };
 
@@ -149,7 +149,7 @@
 
     var notes = [];
     if (floors > 0) notes.push(floors + (floors > 1 ? ' floors' : ' floor') + ' of stairs in total');
-    if (trips > 1) notes.push(trips + ' loads in the bakkie on the same day');
+    if (trips > 1) notes.push(trips + ' loads on the same day');
     (state.custom || []).forEach(function (c) { if (c.n !== 0) notes.push(c.name + ' (' + c.l + ' x ' + c.w + ' x ' + c.h + ' cm)'); });
 
     return {

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fast Removals Durban</title>
-<meta name="description" content="Fast Removals Durban is a small-move removals service in Durban with a closed-box bakkie and a crew of four. Price your own move in about a minute and book on WhatsApp.">
+<meta name="description" content="Fast Removals Durban is a small-move removals service in Durban with a closed truck and a careful crew. Price your own move in about a minute and book on WhatsApp.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -326,7 +326,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
       <h1>Removals in Durban for rooms, flats and single items</h1>
       <p class="joke">Breaking up for the 4th time in 5 years? <em>Maybe it's you.</em></p>
       <p class="punch">While you figure that out, we'll move you.</p>
-      <p class="lede">Three strong okes, Donnie, one closed-box bakkie and a blanket on every piece. Price the move yourself in about a minute, then book it on WhatsApp.</p>
+      <p class="lede">Strong okes, a closed truck and a blanket on every piece. Price the move yourself in about a minute, then book it on WhatsApp.</p>
       <div class="ctas">
         <a class="btn" href="#price">Price my move</a>
         <a class="btn ghost" id="hero-wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp us</a>
@@ -357,7 +357,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
       <h2>Price it yourself. No site visit, no sales oke.</h2>
       <p>Five quick taps: what you're moving, who packs, how far, the stairs and when. Your price builds as you go.</p>
       <p>Your sheet reaches us on WhatsApp with a reference number, so nobody asks "what was it again?".</p>
-      <figure class="intro-photo"><img src="crew.jpg" alt="Three movers carry a blanket-wrapped couch to the box bakkie while a fourth carries a lamp" width="1195" height="896" loading="lazy"><figcaption>Three strong okes and Donnie. Donnie carries the lamp.</figcaption></figure>
+      <figure class="intro-photo"><img src="crew.jpg" alt="Three movers carry a blanket-wrapped couch to a box truck while a fourth carries a lamp" width="1195" height="896" loading="lazy"><figcaption>Three strong okes and the boss. The boss carries the lamp.</figcaption></figure>
     </div>
     <div class="tool" id="tool">
       <div class="qt" id="qt">
@@ -511,15 +511,15 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
     </div>
   </div>
 </main>
-<footer><div class="wrap"><span><span data-brand>Fast Removals Durban</span> is a small-move removals service in Durban with a closed-box bakkie and a crew of four.</span></div></footer>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany","name":"Fast Removals Durban","description":"Fast Removals Durban is a small-move removals service in Durban with a closed-box bakkie and a crew of four.","areaServed":{"@type":"City","name":"Durban"}}</script>
+<footer><div class="wrap"><span><span data-brand>Fast Removals Durban</span> is a small-move removals service in Durban with a closed truck and a careful crew.</span></div></footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany","name":"Fast Removals Durban","description":"Fast Removals Durban is a small-move removals service in Durban with a closed truck and a careful crew.","areaServed":{"@type":"City","name":"Durban"}}</script>
 
 <div class="dock" id="dock" aria-hidden="true">
   <span><strong id="d-main">0 loads</strong><span id="d-sub">0 boxes</span></span>
   <a class="btn" href="#book" tabindex="-1">Book it</a>
 </div>
 
-<script src="estimate.js?v=3"></script>
+<script src="estimate.js?v=4"></script>
 <script>
 (function(){
   var BRAND='Fast Removals Durban';  // change the name here
@@ -652,14 +652,14 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
       var name=document.createElement('span');name.className='name';name.textContent=cu.name;
       var sz=document.createElement('small');sz.textContent=cu.l+' x '+cu.w+' x '+cu.h+' cm';name.appendChild(sz);row.appendChild(name);
       row.appendChild(stepper(cu.name.toLowerCase(),cu.n,'odd-'+cu.id,function(v){cu.n=v;syncItems();render()}));
-      if(cu.tooBig){var w=document.createElement('span');w.className='warn';w.textContent='Longer than the inside of the bakkie. We’ll sort it out on WhatsApp.';row.appendChild(w)}
+      if(cu.tooBig){var w=document.createElement('span');w.className='warn';w.textContent='Longer than the inside of the truck. We’ll sort it out on WhatsApp.';row.appendChild(w)}
       odd.appendChild(row);
     });
     // what the list adds up to
     var things=state.items.reduce(function(s,i){return s+i.n},0)+state.custom.reduce(function(s,c){return s+c.n},0), sum=$('list-sum');
     if(!things){sum.textContent='Nothing on your list yet.';sum.classList.remove('over');return}
     var r=E.estimate(state), t=state.tier?T[state.tier]:null, loads=r.listTrips;
-    sum.textContent=things+(things===1?' thing':' things')+' on your list · '+(loads<=1?'fits in one bakkie load':'about '+loads+' bakkie loads');
+    sum.textContent=things+(things===1?' thing':' things')+' on your list · '+(loads<=1?'fits in one load':'about '+loads+' loads');
     sum.classList.toggle('over',!!(t&&loads>t.loads));
   }
 
@@ -688,7 +688,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
       need.textContent='';warn.textContent='';
     } else {
       countPrice(r.priceLo,r.priceHi);
-      what.textContent=t.label+' · '+(t.loads===1?'one bakkie load':t.loads+' bakkie loads')+' · '+t.crew;
+      what.textContent=t.label+' · '+(t.loads===1?'one load':t.loads+' loads')+' · '+t.crew;
       need.textContent=!r.boxesHi?'':(state.packing==='us'?('We bring about '+r.boxesMid+' boxes, the tape and the wrap.'):('You’ll need about '+r.boxesLo+' to '+r.boxesHi+' boxes'+(r.kit[1]?', '+r.kit[1].replace(' rolls of packing tape',' rolls of tape'):'')+'.'));
       warn.textContent=(listEdited&&r.listTrips>t.loads)?('Your list looks bigger than a '+t.label.toLowerCase()+'. We’ll confirm on WhatsApp.'):'';
     }
@@ -700,15 +700,13 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
 
   // WhatsApp: name first, everything they tapped goes in the message
   var fName=$('f-name'), fFrom=$('f-from'), fTo=$('f-to'), wa=$('wa');
-  function refOf(){
-    var s=JSON.stringify([state.tier,state.packing,state.zone,state.from.floors,state.fullness,listEdited?state.items.map(function(i){return i.k+i.size+i.n}):0,state.custom.map(function(c){return c.name+c.l+c.n})]);
-    var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}
-    return String(1000+h%9000);
-  }
+  // one reference per visit, so every lead Gavin gets can be matched to the site
+  var REF='FRD-'+(Date.now()%2176782336).toString(36).toUpperCase().slice(-5)+Math.floor(Math.random()*36).toString(36).toUpperCase();
+  function refOf(){return REF}
   function sheetText(){
     var r=lastR||E.estimate(state), t=state.tier?T[state.tier]:null, L=[];
     L.push('Howzit '+BRAND+', it’s '+(fName.value.trim()||'me')+'.');
-    L.push('Move sheet CP-'+refOf());
+    L.push('Quote ref '+refOf());
     if(t)L.push('Moving: '+t.label.toLowerCase()+'. '+(state.packing==='us'?'You pack and move.':'I’ll pack, you move.'));
     var fr=fFrom.value.trim(), to=fTo.value.trim();
     if(fr||to)L.push('From '+(fr||'?')+' to '+(to||'?')+'.');
@@ -718,7 +716,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
       var stuff=state.items.filter(function(i){return i.n>0}).map(function(i){var c=CAT[i.k];return i.n+' x '+(c.label==='TV'?'TV':c.label.toLowerCase())+(Object.keys(c.sizes).length>1?' ('+i.size+')':'')});
       if(stuff.length)L.push('My list: '+stuff.join(', ')+'.');
     }
-    state.custom.filter(function(c){return c.n>0}).forEach(function(c){L.push('Odd one: '+(c.n>1?c.n+' x ':'')+c.name+', '+c.l+' x '+c.w+' x '+c.h+' cm'+(c.tooBig?' (longer than the bakkie)':'')+'.')});
+    state.custom.filter(function(c){return c.n>0}).forEach(function(c){L.push('Odd one: '+(c.n>1?c.n+' x ':'')+c.name+', '+c.l+' x '+c.w+' x '+c.h+' cm'+(c.tooBig?' (longer than the truck)':'')+'.')});
     if(t&&r.boxesHi)L.push('Boxes: about '+r.boxesLo+' to '+r.boxesHi+'.');
     if(t)L.push(r.quote?'Please quote.':'Your site says '+money(r.priceLo)+' to '+money(r.priceHi)+'.');
     if($('f-photos').checked)L.push('I\u2019ll send photos of the rooms next.');
