@@ -1,10 +1,10 @@
 // Move-sheet estimator. Pure functions, no DOM, so it can be tested in node.
-// Prices are the DRAFT rate card from the business plan (23 Nov 2026); volumes are rough guides.
+// Prices are the rate card from the business plan (23 Nov 2026), OK'd by Gavin on 2 Dec 2026; volumes are rough guides.
 (function (root) {
   // Inside of the K2700 box body, usable cubic metres. GUESS until the box is tape-measured.
   var CAPACITY_M3 = 7.0;
 
-  // DRAFT rate card in rand, from the business plan. Costed at R400 a day per worker,
+  // Rate card in rand, from the business plan, OK'd by Gavin. Costed at R400 a day per worker,
   // diesel R34/L, 13 L/100km, R2.50/km wear; insurance still to be quoted.
   var RATES = {
     singleItem: 950,      // a few pieces, up to SMALL_M3

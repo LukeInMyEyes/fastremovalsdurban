@@ -412,7 +412,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
 
         <div class="qs done" data-step="6" hidden>
           <div class="result" id="result" aria-live="polite">
-            <span class="k">Your price <span class="tag">Draft rates</span></span>
+            <span class="k">Your price</span>
             <strong id="qt-price" tabindex="-1">R0</strong>
             <p id="what"></p>
             <p id="need"></p>
@@ -519,7 +519,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
   <a class="btn" href="#book" tabindex="-1">Book it</a>
 </div>
 
-<script src="estimate.js?v=4"></script>
+<script src="estimate.js?v=5"></script>
 <script>
 (function(){
   var BRAND='Fast Removals Durban';  // change the name here
@@ -729,9 +729,25 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
     help.classList.remove('need');
     help.textContent=!state.tier?'Pick what you’re moving first.':(!named?'Add your name, then tap to send.':'Ready. This opens WhatsApp with your answers typed out.');
   }
+  // Lead log: a copy of every booking tap goes to Luke's Leads Hub (Supabase frd_leads, insert-only),
+  // so the jobs Gavin reports can be checked against the site's own list. Off until LOG.key is set.
+  var LOG={url:'https://iiupsjztdaqqaxobkvhn.supabase.co/rest/v1/frd_leads', key:''}, lastLogged='';
+  function logLead(){
+    if(!LOG.key)return;
+    var r=lastR||E.estimate(state), t=state.tier?T[state.tier]:null;
+    var list=state.items.filter(function(i){return i.n>0}).map(function(i){return i.n+' x '+CAT[i.k].label.toLowerCase()+(i.size!=='std'?' ('+i.size+')':'')})
+      .concat(state.custom.filter(function(c){return c.n>0}).map(function(c){return c.n+' x '+c.name+' '+c.l+'x'+c.w+'x'+c.h+'cm'})).join(', ');
+    var row={ref:REF,name:fName.value.trim().slice(0,80),from_suburb:fFrom.value.trim().slice(0,80)||null,to_suburb:fTo.value.trim().slice(0,80)||null,
+      size:t?t.label:null,packing:state.packing,distance:state.zone,stairs:state.from.floors,move_when:state.when||null,
+      price_lo:r.quote?null:r.priceLo,price_hi:r.quote?null:r.priceHi,quote:!!r.quote,photos:$('f-photos').checked,
+      list:list?list.slice(0,2000):null,page:location.href.slice(0,300)};
+    var body=JSON.stringify(row);if(body===lastLogged)return;lastLogged=body;
+    try{fetch(LOG.url,{method:'POST',keepalive:true,headers:{apikey:LOG.key,authorization:'Bearer '+LOG.key,'content-type':'application/json',prefer:'return=minimal'},body:body})}catch(_){}
+  }
   wa.addEventListener('click',function(e){
     if(!state.tier){e.preventDefault();$('wa-help').classList.add('need');$('tiers').scrollIntoView({block:'center'});$('tiers').querySelector('input').focus();return}
-    if(!fName.value.trim()){e.preventDefault();$('wa-help').classList.add('need');fName.focus()}
+    if(!fName.value.trim()){e.preventDefault();$('wa-help').classList.add('need');fName.focus();return}
+    logLead();
   });
   [fName,fFrom,fTo].forEach(function(f){f.addEventListener('input',updateWA)});
   $('hero-wa').href=$('hdr-wa').href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Howzit '+BRAND+', I’m moving soon.');
