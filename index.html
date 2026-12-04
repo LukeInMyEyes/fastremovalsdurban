@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fast Removals Durban</title>
-<meta name="description" content="Fast Removals Durban is a small-move removals service in Durban with a closed truck and a careful crew. Price your own move in about a minute and book on WhatsApp.">
+<meta name="description" content="Fast Removals Durban is a small-move removals service in Durban with a careful crew. Price your own move in about a minute and book on WhatsApp.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -293,6 +293,24 @@ details.more[open] > summary::after{content:"\2212"}
 .reasons b{font-family:var(--font-display);font-weight:800;font-size:clamp(20px,2.1vw,26px);line-height:1.15;letter-spacing:-.015em}
 .reasons span{color:var(--muted);font-size:17px}
 @media (max-width:700px){.reasons li{grid-template-columns:minmax(0,1fr)}}
+.faq{padding-block:64px;border-top:1px solid var(--line)}
+.faq h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.025em;margin-bottom:20px}
+.faq-list{max-width:860px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;position:relative;font-family:var(--font-display);font-weight:800;font-size:clamp(18px,1.9vw,22px);line-height:1.2;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:26px;font-weight:700;color:var(--blanket)}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:focus-visible{outline:2px solid var(--blanket);outline-offset:3px;border-radius:4px}
+.faq details p{margin:0 0 20px;color:var(--muted);font-size:17px;max-width:65ch}
+.faq details a{color:var(--blanket);font-weight:600}
+.faq-cta{margin-top:28px}
+.price-guide{list-style:none;margin:0 0 16px;padding:0;max-width:65ch}
+.price-guide li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:17px}
+.price-guide span{color:var(--ink)}
+.price-guide b{font-family:var(--font-display);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.faq .guide-note{color:var(--ink)}
 
 .band{background:var(--band);color:var(--band-ink)}
 .band .wrap{padding-block:72px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
@@ -327,7 +345,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
       <h1>Removals in Durban for rooms, flats and single items</h1>
       <p class="joke">Breaking up for the 4th time in 5 years? <em>Maybe it's you.</em></p>
       <p class="punch">While you figure that out, we'll move you.</p>
-      <p class="lede">Strong okes, a closed truck and a blanket on every piece. Price the move yourself in about a minute, then book it on WhatsApp.</p>
+      <p class="lede">Strong okes and a blanket on every piece. Price the move yourself in about a minute, then book it on WhatsApp.</p>
       <div class="ctas">
         <a class="btn" href="#price">Price my move</a>
         <a class="btn ghost" id="hero-wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp us</a>
@@ -503,6 +521,29 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
     </div>
   </section>
 
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2>Removals in Durban: what people ask</h2>
+      <div class="faq-list">
+        <details open><summary>How much do movers cost in Durban?</summary><p>Guide prices for a move nearby, when you pack yourself and there are no stairs:</p><ul class="price-guide"><li><span>A few things (a couch, a fridge, a bed)</span><b>from R950</b></li><li><span>A room</span><b>from R1 600</b></li><li><span>Studio or bachelor flat</span><b>from R1 900</b></li><li><span>1-bed flat (two loads)</span><b>from R3 000</b></li><li><span>2-bed and bigger, or out of town</span><b>we quote</b></li></ul><p>Add R300 to go across Durban, and R100 a floor for stairs without a lift at each end. Want us to pack? R1 400 per packing day (a day covers about 30 boxes), plus R40 a box for the box, tape and wrap.</p><p class="guide-note"><b>It's a guide, not a quote.</b> The price tool gives you a range in about 2 minutes, and we fix your price on WhatsApp once we've seen your stuff (and your stairs).</p></details>
+        <details><summary>How do you work out the price of my move?</summary><p>Five quick taps: what you&#x27;re moving, who packs, how far, the stairs and when. Your price builds as you go. Send the sheet to us on WhatsApp, add photos of the rooms if you can, and we lock in a fixed price once we&#x27;ve seen your stuff (and your stairs). No site visit, no sales oke.</p></details>
+        <details><summary>Is the price fixed, or is there a meter running?</summary><p>Fixed. We agree the price on WhatsApp before we come. No meter running.</p></details>
+        <details><summary>Do you do small loads and single items?</summary><p>Yes. Small loads, rooms, flats and single items are what we do, and a few things start from R950 (a guide price). Bought a couch on Marketplace and it won&#x27;t fit in the Polo? One couch, one load.</p></details>
+        <details><summary>Will you pack for me? Do you bring boxes?</summary><p>If you want us to. Pick &quot;You pack it all&quot; in the price tool and boxes, tape and wrap are included. Or pack it yourself and we just move it, which keeps the price down.</p></details>
+        <details><summary>How do you look after my furniture?</summary><p>A blanket goes on every piece before it gets lifted, and it all gets strapped down for the drive.</p></details>
+        <details><summary>What about stairs and no lift?</summary><p>Tell the price tool how many floors there are without a lift, both ends added up. Stairs are priced in up front, so there are no surprises on the day.</p></details>
+        <details><summary>Can you move a piano, a fish tank or something odd?</summary><p>Measure just that one item in the price tool (&quot;Something odd?&quot;) and it goes with your sheet. Centimetres or metres, we sort it out.</p></details>
+        <details><summary>Which areas do you move?</summary><p>Durban and surrounds: <a href="/removals/berea-morningside/">Berea and Morningside</a>, <a href="/removals/durban-north-umhlanga/">Durban North and Umhlanga</a>, <a href="/removals/westville-pinetown/">Westville and Pinetown</a>, <a href="/removals/bluff-amanzimtoti/">the Bluff and Toti</a>, and <a href="/removals/kloof-hillcrest/">Kloof and Hillcrest</a>. Ballito and PMB at a push.</p></details>
+        <details><summary>Do you move furniture from Durban to Johannesburg or Cape Town?</summary><p>No, we&#x27;re a Durban crew. We&#x27;ll get you to the N3 and wave. For moves around Durban, we&#x27;re your okes.</p></details>
+        <details><summary>How do I pay?</summary><p>On the day, once the last box is in: card, EFT or Bitcoin.</p></details>
+        <details><summary>How do I book?</summary><p>Do the price sheet, add your name and tap &quot;Book on WhatsApp&quot;. Your sheet reaches us with a reference number, so nobody asks &quot;what was it again?&quot;.</p></details>
+        <details><summary>Can you do deliveries for my business?</summary><p>Yes. Bakkies full? Book our okes by the run, all over Durban. <a href="/business/">Business runs</a>.</p></details>
+        <details><summary>What&#x27;s the cheapest way to move in Durban?</summary><p>Move less and pack it yourself. Sell or give away what you won&#x27;t use, pack your own boxes, and send photos of the rooms so the price is right first time.</p></details>
+      </div>
+      <p class="faq-cta"><a class="btn" href="#price">Price my move</a></p>
+    </div>
+  </section>
+
   <div class="band">
     <div class="wrap">
       <div>
@@ -513,8 +554,9 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
     </div>
   </div>
 </main>
-<footer><div class="wrap"><span><span data-brand>Fast Removals Durban</span> is a small-move removals service in Durban with a closed truck and a careful crew.</span></div></footer>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany","name":"Fast Removals Durban","description":"Fast Removals Durban is a small-move removals service in Durban with a closed truck and a careful crew.","areaServed":{"@type":"City","name":"Durban"},"url":"https://fastremovalsdurban.co.za/","image":"https://fastremovalsdurban.co.za/after.jpg","sameAs":["https://www.facebook.com/profile.php?id=61596952778488"]}</script>
+<footer><div class="wrap"><span><span data-brand>Fast Removals Durban</span> is a small-move removals service in Durban with a careful crew.</span><span style="display:block;margin-top:8px;font-size:14px">Areas we move: <a href="/removals/berea-morningside/">Berea and Morningside</a> · <a href="/removals/durban-north-umhlanga/">Durban North and Umhlanga</a> · <a href="/removals/westville-pinetown/">Westville and Pinetown</a> · <a href="/removals/bluff-amanzimtoti/">Bluff and Toti</a> · <a href="/removals/kloof-hillcrest/">Kloof and Hillcrest</a> · <a href="/business/">Business runs</a></span></div></footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany","name":"Fast Removals Durban","description":"Fast Removals Durban is a small-move removals service in Durban with a careful crew.","areaServed":{"@type":"City","name":"Durban"},"url":"https://fastremovalsdurban.co.za/","image":"https://fastremovalsdurban.co.za/after.jpg","sameAs":["https://www.facebook.com/profile.php?id=61596952778488"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much do movers cost in Durban?", "acceptedAnswer": {"@type": "Answer", "text": "Guide prices for a move nearby, when you pack yourself and there are no stairs: A few things (a couch, a fridge, a bed): from R950; A room: from R1 600; Studio or bachelor flat: from R1 900; 1-bed flat (two loads): from R3 000; 2-bed and bigger, or out of town: we quote. Add R300 to go across Durban, and R100 a floor for stairs without a lift at each end. Want us to pack? R1 400 per packing day (a day covers about 30 boxes), plus R40 a box for the box, tape and wrap. It's a guide, not a quote. The price tool gives you a range in about 2 minutes, and we fix your price on WhatsApp once we've seen your stuff (and your stairs)."}}, {"@type": "Question", "name": "How do you work out the price of my move?", "acceptedAnswer": {"@type": "Answer", "text": "Five quick taps: what you're moving, who packs, how far, the stairs and when. Your price builds as you go. Send the sheet to us on WhatsApp, add photos of the rooms if you can, and we lock in a fixed price once we've seen your stuff (and your stairs). No site visit, no sales oke."}}, {"@type": "Question", "name": "Is the price fixed, or is there a meter running?", "acceptedAnswer": {"@type": "Answer", "text": "Fixed. We agree the price on WhatsApp before we come. No meter running."}}, {"@type": "Question", "name": "Do you do small loads and single items?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Small loads, rooms, flats and single items are what we do, and a few things start from R950 (a guide price). Bought a couch on Marketplace and it won't fit in the Polo? One couch, one load."}}, {"@type": "Question", "name": "Will you pack for me? Do you bring boxes?", "acceptedAnswer": {"@type": "Answer", "text": "If you want us to. Pick \"You pack it all\" in the price tool and boxes, tape and wrap are included. Or pack it yourself and we just move it, which keeps the price down."}}, {"@type": "Question", "name": "How do you look after my furniture?", "acceptedAnswer": {"@type": "Answer", "text": "A blanket goes on every piece before it gets lifted, and it all gets strapped down for the drive."}}, {"@type": "Question", "name": "What about stairs and no lift?", "acceptedAnswer": {"@type": "Answer", "text": "Tell the price tool how many floors there are without a lift, both ends added up. Stairs are priced in up front, so there are no surprises on the day."}}, {"@type": "Question", "name": "Can you move a piano, a fish tank or something odd?", "acceptedAnswer": {"@type": "Answer", "text": "Measure just that one item in the price tool (\"Something odd?\") and it goes with your sheet. Centimetres or metres, we sort it out."}}, {"@type": "Question", "name": "Which areas do you move?", "acceptedAnswer": {"@type": "Answer", "text": "Durban and surrounds: Berea and Morningside, Durban North and Umhlanga, Westville and Pinetown, the Bluff and Toti, and Kloof and Hillcrest. Ballito and PMB at a push."}}, {"@type": "Question", "name": "Do you move furniture from Durban to Johannesburg or Cape Town?", "acceptedAnswer": {"@type": "Answer", "text": "No, we're a Durban crew. We'll get you to the N3 and wave. For moves around Durban, we're your okes."}}, {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "On the day, once the last box is in: card, EFT or Bitcoin."}}, {"@type": "Question", "name": "How do I book?", "acceptedAnswer": {"@type": "Answer", "text": "Do the price sheet, add your name and tap \"Book on WhatsApp\". Your sheet reaches us with a reference number, so nobody asks \"what was it again?\"."}}, {"@type": "Question", "name": "Can you do deliveries for my business?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bakkies full? Book our okes by the run, all over Durban."}}, {"@type": "Question", "name": "What's the cheapest way to move in Durban?", "acceptedAnswer": {"@type": "Answer", "text": "Move less and pack it yourself. Sell or give away what you won't use, pack your own boxes, and send photos of the rooms so the price is right first time."}}]}</script>
 
 <div class="dock" id="dock" aria-hidden="true">
   <span><strong id="d-main">0 loads</strong><span id="d-sub">0 boxes</span></span>
@@ -744,7 +786,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
       price_lo:r.quote?null:r.priceLo,price_hi:r.quote?null:r.priceHi,quote:!!r.quote,photos:$('f-photos').checked,
       list:list?list.slice(0,2000):null,page:location.href.slice(0,300)};
     var body=JSON.stringify(row);if(body===lastLogged)return;lastLogged=body;
-    if(window.gtag)gtag('event','generate_lead',{currency:'ZAR',value:row.price_lo||0,move_size:row.size||'',quote_only:row.quote});
+    if(window.gtag)gtag('event','generate_lead',{currency:'ZAR',value:row.price_lo||0,move_size:row.size||'',quote_only:row.quote});if(window.fbq)fbq('track','Lead',{currency:'ZAR',value:row.price_lo||0});
     try{fetch(LOG.url,{method:'POST',keepalive:true,headers:{apikey:LOG.key,authorization:'Bearer '+LOG.key,'content-type':'application/json',prefer:'return=minimal'},body:body})}catch(_){}
   }
   wa.addEventListener('click',function(e){
@@ -754,7 +796,7 @@ footer .wrap{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));dis
   });
   [fName,fFrom,fTo].forEach(function(f){f.addEventListener('input',updateWA)});
   $('hero-wa').href=$('hdr-wa').href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Howzit '+BRAND+', I’m moving soon.');
-  ['hero-wa','hdr-wa'].forEach(function(id){$(id).addEventListener('click',function(){if(window.gtag)gtag('event','whatsapp_click',{placement:id})})});
+  ['hero-wa','hdr-wa'].forEach(function(id){$(id).addEventListener('click',function(){if(window.gtag)gtag('event','whatsapp_click',{placement:id});if(window.fbq)fbq('track','Contact')})});
 
   // phone dock: the price follows you once you've picked a size
   var dock=$('dock');
